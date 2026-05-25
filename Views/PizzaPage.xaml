@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="mauiDeberSQLite.PizzaPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="30,0" Spacing="25">
+            <Label Text="Catálogo de Pizzas" FontSize="24" HorizontalOptions="Center" />
+
+            <Label Text="Id"></Label>
+            <Entry x:Name="txtId" Placeholder="Ingrese Id" />
+
+            <Label Text="Nombre"></Label>
+            <Entry x:Name="txtNombre" Placeholder="Nombre de la pizza" />
+
+            <Label Text="Tamaño"></Label>
+            <Entry x:Name="txtTamano" Placeholder="Familiar, Mediana..." />
+
+            <Label Text="Precio"></Label>
+            <Entry x:Name="txtPrecio" Placeholder="Ej: 12.50" />
+
+            <Button x:Name="cmdCrear" Text="Crear" Clicked="cmdCrear_Clicked"></Button>
+            <Button x:Name="cmdLeer" Text="Leer" Clicked="cmdLeer_Clicked"></Button>
+            <Button x:Name="cmdActualizar" Text="Actualizar" Clicked="cmdActualizar_Clicked"></Button>
+            <Button x:Name="cmdBorrar" Text="Borrar" Clicked="cmdBorrar_Clicked"></Button>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

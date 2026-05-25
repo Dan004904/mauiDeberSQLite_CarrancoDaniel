@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="mauiDeberSQLite.OrdenPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="30,0" Spacing="25">
+            <Label Text="Gestión de Órdenes" FontSize="24" HorizontalOptions="Center" />
+
+            <Label Text="Id Orden"></Label>
+            <Entry x:Name="txtIdOrden" Placeholder="Id de la orden" />
+            <Label Text="Cliente"></Label>
+            <Entry x:Name="txtCliente" Placeholder="Nombre del cliente" />
+            <Label Text="Dirección"></Label>
+            <Entry x:Name="txtDireccion" Placeholder="Dirección de entrega" />
+            <Label Text="Fecha"></Label>
+            <Entry x:Name="txtFecha" Placeholder="Ej: 2026-05-20" />
+
+            <Label Text="Seleccionar Pizza"></Label>
+            <Picker x:Name="pickerPizzas" ItemDisplayBinding="{Binding Nombre}" Title="Elija una pizza..." />
+
+            <Label Text="Cantidad"></Label>
+            <Entry x:Name="txtCantidad" Placeholder="Ej: 2" />
+
+            <Button x:Name="cmdAgregarDetalle" Text="Agregar Pizza a la Orden" Clicked="cmdAgregarDetalle_Clicked"></Button>
+
+            <Label Text="Detalles Agregados:"></Label>
+            <ListView x:Name="listaDetalles">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <TextCell Text="{Binding NombrePizza}" Detail="{Binding Cantidad, StringFormat='Cantidad: {0}'}" />
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <Button x:Name="cmdCrear" Text="Crear Orden" Clicked="cmdCrear_Clicked"></Button>
+            <Button x:Name="cmdLeer" Text="Leer Orden" Clicked="cmdLeer_Clicked"></Button>
+            <Button x:Name="cmdActualizar" Text="Actualizar Orden" Clicked="cmdActualizar_Clicked"></Button>
+            <Button x:Name="cmdBorrar" Text="Borrar Orden" Clicked="cmdBorrar_Clicked"></Button>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
